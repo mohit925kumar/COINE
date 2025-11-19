@@ -56,7 +56,7 @@
 
                         usedBytes += chunk.value.length;
                         document.getElementById("used").innerText =
-                            "USED: " + formatMB(usedBytes) + " MB";
+                            "USED: " + formatMB(usedBytes) + " COINE";
                     }
 
                 } catch (e) {}
@@ -66,7 +66,7 @@
         document.getElementById("startBtn").onclick = () => {
             // RESET every time you press START
             usedBytes = 0;
-            document.getElementById("used").innerText = "USED: 0 MB";
+            document.getElementById("used").innerText = "USED: 0 COINE";
 
             if (!running) {
                 running = true;
