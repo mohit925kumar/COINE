@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>10X Turbo Data Burner</title>
+    <style>
+        body {
+            background: #000;
+            color: #0f0;
+            text-align: center;
+            font-family: Arial;
+            margin-top: 70px;
+        }
+        button {
+            padding: 15px 35px;
+            font-size: 26px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+        }
+        #startBtn { background: #00c853; color: white; }
+        #stopBtn  { background: #d50000; color: white; }
+        h1 { font-size: 40px; }
+        h2 { font-size: 30px; }
+    </style>
+</head>
+<body>
+
+    <h1>🔥 10X TURBO COINE MAKING🔥</h1>
+    <h2 id="used">USED: 0 COINE</h2>
+
+    <button id="startBtn">🚀 coine</button>
+    <button id="stopBtn">🛑 stop</button>
+
+    <script>
+        let running = false;
+        let usedBytes = 0;
+
+        const THREADS = 10;
+        const TEST_FILE = "https://speed.cloudflare.com/__down?bytes=100000000"; 
+        // 100MB file (10× = 1GB cycle!)
+
+        function formatMB(b) {
+            return (b / (1024 * 1024)).toFixed(2);
+        }
+
+        async function turboDownloader(id) {
+            while (running) {
+                try {
+                    const res = await fetch(TEST_FILE, { cache: "no-store" });
+                    const reader = res.body.getReader();
+
+                    while (running) {
+                        const chunk = await reader.read();
+                        if (chunk.done || !running) break;
+
+                        usedBytes += chunk.value.length;
+                        document.getElementById("used").innerText =
+                            "USED: " + formatMB(usedBytes) + " MB";
+                    }
+
+                } catch (e) {}
+            }
+        }
+
+        document.getElementById("startBtn").onclick = () => {
+            // RESET every time you press START
+            usedBytes = 0;
+            document.getElementById("used").innerText = "USED: 0 MB";
+
+            if (!running) {
+                running = true;
+
+                // 10 PARALLEL TURBO THREADS
+                for (let i = 0; i < THREADS; i++) {
+                    turboDownloader(i);
+                }
+            }
+        };
+
+        document.getElementById("stopBtn").onclick = () => {
+            running = false;
+        };
+    </script>
+
+</body>
+</html>
